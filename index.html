@@ -111,6 +111,8 @@
       event.preventDefault();
       const data = new FormData(event.currentTarget);
       const body = ['Nom : '+data.get('name'),'E-mail : '+data.get('email'),'Structure : '+data.get('organization'),'Lieu : '+data.get('venue'),'Date : '+data.get('date'),'','Projet :',data.get('message')].join('\n');
+      gtag('event', 'generate_lead', {event_category:'lead', form_id:'booking-form', lead_source:'website'});
+      gtag('event', 'booking_form_success', {event_category:'lead', form_id:'booking-form', delivery_method:'mailto'});
       window.location.href = 'mailto:shelbyouat.management@gmail.com?subject='+encodeURIComponent('Booking Shelby Ouattara — '+data.get('organization'))+'&body='+encodeURIComponent(body);
       document.getElementById('form-status').textContent = 'Votre demande est prête dans votre messagerie. Envoyez-la pour finaliser votre prise de contact.';
     });
