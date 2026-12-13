@@ -6,6 +6,15 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <meta name="description" content="Shelby Ouattara — Soul pop afro-latino. Booking concerts et festivals." />
   <title>Shelby Ouattara — Booking</title>
+  <!-- Google Analytics 4 — Shelby Live -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-9D3PMRS3QL"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-9D3PMRS3QL');
+  </script>
+
   <script>
     window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
     window.va('beforeSend', function (event) {
@@ -95,7 +104,10 @@
       if (document.activeElement === sceneVideo) scenePlayButton.focus();
     });
 
+    document.querySelectorAll('a[href="#booking"]').forEach(link => link.addEventListener('click', () => gtag('event', 'booking_cta_click', {event_category:'engagement'})));
+    document.querySelectorAll('a[href*="dossier-presse"]').forEach(link => link.addEventListener('click', () => gtag('event', 'epk_download', {event_category:'engagement'})));
     document.getElementById('booking-form').addEventListener('submit', event => {
+      gtag('event', 'booking_form_submit', {event_category:'lead'});
       event.preventDefault();
       const data = new FormData(event.currentTarget);
       const body = ['Nom : '+data.get('name'),'E-mail : '+data.get('email'),'Structure : '+data.get('organization'),'Lieu : '+data.get('venue'),'Date : '+data.get('date'),'','Projet :',data.get('message')].join('\n');
